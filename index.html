@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Análisis Crítico – EDI 301</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            background-color: #f4f6f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #1e293b;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        header p {
+            margin-top: 10px;
+            color: #cbd5e1;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            border-left: 5px solid #2563eb;
+            padding-left: 10px;
+            margin-top: 0;
+            color: #1e293b;
+        }
+
+        h3 {
+            margin-top: 20px;
+            color: #2563eb;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #1e293b;
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .highlight {
+            background-color: #e0f2fe;
+            padding: 10px;
+            border-left: 4px solid #0284c7;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Análisis Crítico de un Patrón de Diseño Utilizado en la app EDI 301</h1>
+    <p>Aldahir Ballina – Emmanuel Chavez | February 2026</p>
+</header>
+
+<main>
+
+<section>
+    <h2>1. Introducción</h2>
+    <p>
+        El proyecto EDI 301 es una solución integral que conecta una interfaz móvil avanzada
+        desarrollada en Flutter con un sistema de gestión de datos persistente implementado
+        en Node.js y SQL Server. La aplicación permite la interacción con feeds de contenido,
+        gestión de usuarios y visualización de datos.
+    </p>
+    <p>
+        Para este sistema se implementó el patrón de diseño <strong>Model-View-Controller (MVC)</strong>,
+        debido a su eficacia en aplicaciones cliente-servidor que requieren separación clara
+        entre interfaz y lógica de negocio.
+    </p>
+</section>
+
+<section>
+    <h2>2. Descripción del Patrón y su Implementación</h2>
+
+    <h3>Modelo (Model)</h3>
+    <p>
+        Representa la lógica de datos y reglas de negocio. En el backend (Node.js),
+        gestiona la comunicación con SQL Server y define la estructura del esquema EDI.
+        En Flutter, define las entidades que consume la aplicación.
+    </p>
+
+    <h3>Vista (View)</h3>
+    <p>
+        Capa de presentación desarrollada en Flutter. Construye una interfaz reactiva
+        que muestra la información de forma clara y dinámica.
+    </p>
+
+    <h3>Controlador (Controller)</h3>
+    <p>
+        Gestiona el flujo de información. Recibe entradas de la Vista, procesa solicitudes
+        mediante la API en Node.js y actualiza Modelo o Vista según sea necesario.
+    </p>
+</section>
+
+<section>
+    <h2>3. Análisis Crítico del Patrón</h2>
+
+    <h3>3.1 Efectividad</h3>
+    <p>
+        MVC permite el desarrollo paralelo entre frontend y backend, evitando conflictos
+        directos de código y mejorando la organización del proyecto.
+    </p>
+
+    <h3>3.2 Mantenibilidad</h3>
+    <p>
+        La modularidad facilita la actualización de reglas de negocio sin afectar la interfaz.
+        Esto reduce riesgos al realizar cambios o mejoras.
+    </p>
+
+    <h3>3.3 Escalabilidad</h3>
+    <p>
+        Permite reutilizar el Modelo y el Controlador si se desea añadir nuevas plataformas
+        (por ejemplo, versión web o escritorio).
+    </p>
+
+    <h3>3.4 Complejidad y Desempeño</h3>
+    <ul>
+        <li><strong>Complejidad:</strong> Introduce una curva de aprendizaje inicial por la fragmentación en capas.</li>
+        <li><strong>Desempeño:</strong> El impacto es mínimo si la comunicación entre capas es asíncrona.</li>
+    </ul>
+</section>
+
+<section>
+    <h2>4. Comparación: MVC vs Arquitectura Monolítica</h2>
+    <p>
+        Se eligió MVC sobre una arquitectura monolítica porque EDI 301 requiere comunicación
+        constante con un servidor y una base de datos centralizada. MVC facilita la separación
+        de responsabilidades y mejora la escalabilidad del sistema.
+    </p>
+
+    <div class="highlight">
+        MVC resulta más adecuado para aplicaciones cliente-servidor modernas que
+        necesitan crecimiento estructurado y mantenimiento continuo.
+    </div>
+</section>
+
+<section>
+    <h2>5. Conclusiones y Recomendaciones</h2>
+    <p>
+        El patrón MVC ha proporcionado robustez arquitectónica a la aplicación EDI 301.
+        La modularidad facilita el aislamiento de fallos y permite crecimiento controlado.
+    </p>
+    <p>
+        La correcta definición de contratos de datos entre Controlador y Vista es
+        clave para mantener coherencia y eficiencia en el sistema.
+    </p>
+</section>
+
+</main>
+
+<footer>
+    Documento convertido a HTML para publicación en GitHub Pages.<br>
+    Fuente original: Reporte_Arquitectura_de_software.pdf :contentReference[oaicite:1]{index=1}
+</footer>
+
+</body>
+</html>
